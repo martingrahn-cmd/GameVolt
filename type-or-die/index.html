@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Type or Die — Free Typing Zombie Game &amp; WPM Test | GameVolt</title>
-  <meta name="description" content="Type or Die — kill zombies by typing, or run a clean WPM speed test. Daily Challenge, trophies, leaderboard. Free to play on GameVolt." />
-  <meta name="keywords" content="typing game, typing zombie game, type to kill zombies, wpm test, typing speed test" />
+  <title>Free Typing Test (WPM) &amp; Zombie Typing Game — Type or Die</title>
+  <meta name="description" content="Check your typing speed with a free 15, 30 or 60-second WPM test, then survive zombie waves by typing their words. Daily challenge, leaderboards, no sign-up." />
+  <meta name="keywords" content="typing test, wpm test, typing speed test, typing game, zombie typing game, words per minute test, free typing test" />
   <meta name="author" content="GameVolt" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://gamevolt.io/type-or-die/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gamevolt.io/type-or-die/" />
-  <meta property="og:title" content="Type or Die — Typing Zombie Game &amp; WPM Test" />
-  <meta property="og:description" content="Kill zombies by typing, or run a clean WPM speed test." />
+  <meta property="og:title" content="Free Typing Test (WPM) &amp; Zombie Typing Game — Type or Die" />
+  <meta property="og:description" content="Check your WPM in a 15, 30 or 60-second typing test, then survive zombie waves by typing their words." />
   <meta property="og:image" content="https://gamevolt.io/assets/thumbnails/type-or-die.webp" />
   <meta property="og:image:width" content="1920" />
   <meta property="og:image:height" content="1080" />
@@ -49,6 +49,9 @@
     ]
   }
   </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good typing speed?", "acceptedAnswer": {"@type": "Answer", "text": "Around 40 words per minute is often quoted as an average for adults who type every day. 60 WPM or more is fast, and 80+ is very fast. Accuracy matters as much as speed: a high raw speed with lots of mistakes drags your net WPM down."}}, {"@type": "Question", "name": "How is WPM calculated?", "acceptedAnswer": {"@type": "Answer", "text": "A word counts as five characters, spaces included. Net WPM is correctly typed characters divided by five, per minute. Raw WPM counts every character you typed, right or wrong. Accuracy is correct characters divided by all characters typed."}}, {"@type": "Question", "name": "Should I take the 15, 30 or 60-second test?", "acceptedAnswer": {"@type": "Answer", "text": "15 seconds measures your burst speed, 60 seconds is closest to how fast you type in real work, and 30 seconds is a good middle. Compare runs of the same length: your score tends to drop a little as the test gets longer."}}, {"@type": "Question", "name": "Is the typing test free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type or Die is free, with no download and no sign-up. A free GameVolt account is optional and only keeps your scores and trophies across devices."}}, {"@type": "Question", "name": "Can I play on a phone or tablet?", "acceptedAnswer": {"@type": "Answer", "text": "Type or Die is built for a physical keyboard, so a laptop or desktop works best. A tablet with a Bluetooth keyboard also works: choose Play anyway on the keyboard notice."}}, {"@type": "Question", "name": "How do I get a higher score in the zombie mode?", "acceptedAnswer": {"@type": "Answer", "text": "Go for the closest zombie first and keep your typing clean. A 15-kill streak without a mistake earns a Nuke that clears the screen, and 30 clean keystrokes in a row earns Slow-mo, which slows every zombie down for five seconds."}}]}
+  </script>
   <meta name="theme-color" content="#00ffff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -81,7 +84,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
 </head>
 <body>
   <!-- The whole game lives in one full-bleed frame (GameVolt house style). -->
@@ -314,13 +317,81 @@
 
   </div>
 
-  <!-- SEO content — in the DOM for crawlers, hidden inside an iframe embed. -->
+  <!-- SEO content: a guide below the game. Scroll down from the game to read
+       it; hidden inside the portal iframe, where the portal is the page. -->
   <div id="seo-content">
-    <h1>Type or Die — Typing Zombie Game &amp; WPM Speed Test</h1>
-    <p>Type or Die is a desktop typing game. Kill zombies by typing the word
-    above them before they reach you, or run a clean words-per-minute speed
-    test. Build combos, earn power-ups, survive boss waves, climb the
-    leaderboard, and take on the date-seeded Daily Challenge.</p>
+    <nav class="seo-crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <a href="/action-games/">Action Games</a> / Type or Die
+    </nav>
+    <h1>Free Typing Test &amp; Zombie Typing Game</h1>
+    <p class="seo-lead">Type or Die is two things in one: a clean
+    <strong>typing speed test</strong> that measures your words per minute,
+    and a <strong>zombie typing game</strong> where every word you type drops
+    a zombie before it reaches you. It is free, runs in your browser and needs
+    no sign-up. <a href="#">Scroll up to play.</a></p>
+
+    <h2>Two ways to play</h2>
+    <p><strong>Speed Test</strong> is a pure WPM test. Pick 15, 30 or 60
+    seconds and start typing; the clock starts on your first key. Afterwards
+    you get your net WPM, raw WPM, accuracy and how many characters you got
+    right and wrong. Press <kbd>Tab</kbd> at any time to restart.</p>
+    <p><strong>Zombie</strong> is the game. Zombies walk at you out of the
+    dark, each carrying a word. Type the word to kill that zombie. Let one
+    reach you and you lose a life; you have five. Zombies come in waves, with
+    a short breather between them, and every third wave is a single boss.</p>
+
+    <h2>How the WPM test works</h2>
+    <p>Typing tests count a word as five characters, spaces included, so long
+    and short words even out. Your <strong>net WPM</strong> is the number of
+    correctly typed characters divided by five, per minute. <strong>Raw
+    WPM</strong> counts every character you typed, mistakes included, so the
+    gap between the two shows how much your errors cost you.
+    <strong>Accuracy</strong> is your correct characters as a share of
+    everything you typed.</p>
+    <p>The words are common English words, so the test measures how fast you
+    type rather than how well you spell rare words.</p>
+
+    <h2>Zombie mode: combos, Nuke and Slow-mo</h2>
+    <p>Clean kills build a combo, and power-ups are earned, never bought. A
+    streak of <strong>15 kills without a mistake</strong> earns a
+    <strong>Nuke</strong> that clears the screen. <strong>30 clean
+    keystrokes</strong> in a row earns <strong>Slow-mo</strong>, which slows
+    every zombie down for five seconds. A typo breaks the streak, so steady
+    beats frantic.</p>
+
+    <h2>Daily Challenge</h2>
+    <p>Turn on <strong>Daily Challenge</strong> in the menu and you play the
+    same words as everyone else today, in both modes; the daily speed test is
+    always 30 seconds. The challenge changes at midnight UTC. Play it on consecutive days to build your daily streak.</p>
+
+    <h2>Two players on one keyboard</h2>
+    <p>Choose <strong>2-Player</strong> to take turns on the same keyboard:
+    Player 1 plays a run, passes the keyboard, and Player 2 tries to beat it.
+    It works for both the speed test and the zombie mode.</p>
+
+    <h2>Tips to type faster</h2>
+    <p>Keep your eyes on the words, not your hands. Rest your fingers on the
+    home row (<kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> and
+    <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>;</kbd>) and return there
+    after every word. Slow down until you stop making mistakes; speed comes
+    from rhythm, and a typo costs more time than it saves. A short test every
+    day does more than one long session a week, which is what the Daily
+    Challenge is for.</p>
+
+    <h2>Typing test FAQ</h2>
+    <div class="seo-faq">
+      <details><summary>What is a good typing speed?</summary><p>Around 40 words per minute is often quoted as an average for adults who type every day. 60 WPM or more is fast, and 80+ is very fast. Accuracy matters as much as speed: a high raw speed with lots of mistakes drags your net WPM down.</p></details>
+      <details><summary>How is WPM calculated?</summary><p>A word counts as five characters, spaces included. Net WPM is correctly typed characters divided by five, per minute. Raw WPM counts every character you typed, right or wrong. Accuracy is correct characters divided by all characters typed.</p></details>
+      <details><summary>Should I take the 15, 30 or 60-second test?</summary><p>15 seconds measures your burst speed, 60 seconds is closest to how fast you type in real work, and 30 seconds is a good middle. Compare runs of the same length: your score tends to drop a little as the test gets longer.</p></details>
+      <details><summary>Is the typing test free?</summary><p>Yes. Type or Die is free, with no download and no sign-up. A free GameVolt account is optional and only keeps your scores and trophies across devices.</p></details>
+      <details><summary>Can I play on a phone or tablet?</summary><p>Type or Die is built for a physical keyboard, so a laptop or desktop works best. A tablet with a Bluetooth keyboard also works: choose Play anyway on the keyboard notice.</p></details>
+      <details><summary>How do I get a higher score in the zombie mode?</summary><p>Go for the closest zombie first and keep your typing clean. A 15-kill streak without a mistake earns a Nuke that clears the screen, and 30 clean keystrokes in a row earns Slow-mo, which slows every zombie down for five seconds.</p></details>
+    </div>
+
+    <h2>More games</h2>
+    <p>Like word games? Try <a href="/word-games/">more word games</a>, or
+    something faster in <a href="/action-games/">action games</a>. All
+    GameVolt games are <a href="/">free to play in your browser</a>.</p>
   </div>
 
   <!-- Desktop-only gate: this is a keyboard game (GDD §9). -->
@@ -333,11 +404,26 @@
     </div>
   </div>
 
-  <!-- GameVolt: hide the SEO block when embedded in the portal iframe. -->
+  <!-- GameVolt: inside the portal iframe the portal is the page, so the
+       guide is hidden. Standalone, the page scrolls to the guide below the
+       game, and the keys the game uses must not scroll it away mid-run. -->
   <script>
     if (window.parent !== window) {
       var s = document.getElementById("seo-content");
       if (s) s.style.display = "none";
+    } else {
+      document.body.classList.add("seo-standalone");
+      var scrollKeys = { " ": 1, ArrowUp: 1, ArrowDown: 1, PageUp: 1, PageDown: 1, Home: 1, End: 1 };
+      document.addEventListener("keydown", function (e) {
+        if (!scrollKeys[e.key] || window.scrollY > window.innerHeight / 2) return;
+        var t = e.target;
+        if (t && t.closest) {
+          if (t.closest("#seo-content, input, textarea, select")) return;
+          // Space activates a visible button or link; leave that alone.
+          if (e.key === " " && t.closest("button, a") && t.offsetParent !== null) return;
+        }
+        e.preventDefault();
+      }, true);
     }
   </script>
 
