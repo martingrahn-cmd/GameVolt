@@ -26,6 +26,30 @@ function loadInput() {
   return new env.InputClass();
 }
 
+test('title gate takes a click or tap, not only Enter', () => {
+  // #overlay is a .hud (pointer-events:none); its click handler is what lets a
+  // mouse or touch player past PRESS START, so the intro state must opt back in.
+  const css = read('styles/main.css');
+  assert.match(css, /#overlay\.intro\s*\{[^}]*pointer-events:\s*auto/);
+  assert.match(read('src/main.js'), /getElementById\('overlay'\)\.addEventListener\('click'[\s\S]{0,80}state === 'intro'/);
+});
+
+test('a touch-first device starts on touch prompts', () => {
+  assert.equal(loadInput().lastDevice, 'kb');
+  let source = read('src/core/input.js')
+    .replace("import { TUNING as T } from '../config.js';", 'const T = {};')
+    .replaceAll('export ', '');
+  const env = {
+    window: { addEventListener() {}, matchMedia: (q) => ({ matches: q.includes('coarse') }) },
+    document: { getElementById() { return null; }, querySelectorAll() { return []; } },
+    localStorage: { getItem() { return null; }, setItem() {} },
+    navigator: { getGamepads() { return []; } },
+    console,
+  };
+  vm.runInNewContext(`${source}\nthis.InputClass = Input;`, env);
+  assert.equal(new env.InputClass().lastDevice, 'touch');
+});
+
 test('touch cockpit exposes every control needed to finish a race', () => {
   const html = read('index.html');
   for (const control of ['touch-steer', 'touch-thrust', 'touch-brake', 'touch-drift', 'touch-fire']) {
