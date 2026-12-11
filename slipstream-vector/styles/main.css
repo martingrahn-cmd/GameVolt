@@ -931,6 +931,11 @@ body.reduced-motion #lock-warn.seek, body.reduced-motion #lock-warn.locked { ani
 #pause-menu .prow {
   pointer-events: auto; cursor: pointer;
 }
+/* The title gate ("PRESS ENTER / TAP") must take a click or tap too: its click
+   handler sits on #overlay, which the .hud rule above makes deaf. Without this a
+   mouse or touch player sees the title screen and nothing they do moves it on.
+   The class drops when the menu reveals, so the overlay goes back to pass-through. */
+#overlay.intro { pointer-events: auto; cursor: pointer; }
 
 /* ===================== "THE BAY" console menu ===================== */
 #canvas-pool { position: absolute; left: -9999px; top: -9999px; }

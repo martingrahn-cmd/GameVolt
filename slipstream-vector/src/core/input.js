@@ -60,6 +60,14 @@ const PAD_CODE = { respawn: 'Pad:respawn', pause: 'Pad:pause', fire: 'Pad:fire' 
 // Codes that run the menu/system itself — refused as a new binding.
 const RESERVED_CODES = new Set(['Enter', 'Escape', 'Backspace', 'Tab']);
 
+// True when the main pointer is a finger (phone/tablet), not a mouse.
+function primaryTouch() {
+  try {
+    return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  } catch (e) { return false; }
+}
+
 export class Input {
   constructor() {
     this.keys = new Set();
@@ -73,7 +81,9 @@ export class Input {
     this.gamepadActive = false;
     // Last input device that was actually USED (not just connected) + which kind
     // of pad — drives the on-screen button prompts (keyboard vs Xbox vs PS).
-    this.lastDevice = 'kb';   // 'kb' | 'pad' | 'touch'
+    // A phone or tablet starts on touch prompts, so the title reads TAP, not
+    // ENTER, before the first touch has been seen.
+    this.lastDevice = primaryTouch() ? 'touch' : 'kb';   // 'kb' | 'pad' | 'touch'
     this.padKind = 'xbox';    // 'xbox' | 'ps' (generic falls back to xbox)
     this._gp = { steer: 0, throttle: 0, brake: 0, airbrake: false };
     this._navHeld = { up: 0, down: 0, left: 0, right: 0 };

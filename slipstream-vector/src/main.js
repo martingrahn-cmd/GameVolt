@@ -504,7 +504,7 @@ function refreshPrompts() {
       + (input.lastDevice === 'kb' ? ` &nbsp;&nbsp; <span class="kbtn kb">F</span> fullscreen` : '');
   }
   const intro = document.getElementById('intro-prompt');
-  if (intro) intro.innerHTML = `PRESS ${glyph('confirm')}`;
+  if (intro) intro.innerHTML = input.lastDevice === 'touch' ? `${glyph('confirm')} TO START` : `PRESS ${glyph('confirm')}`;
 }
 let _promptDev = '', _promptKind = ''; // last-rendered prompt state (repaint on change)
 
