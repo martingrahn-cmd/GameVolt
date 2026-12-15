@@ -28,7 +28,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gamevolt.io/snake/nokia-3310/">
   <meta property="og:title" content="Nokia Snake Online — Play 3310 Snake Free, No Download">
-  <meta property="og:description" content="The original Nokia 3310 Snake, recreated pixel-perfect for the browser. Monochrome graphics, original speed, free to play.">
+  <meta property="og:description" content="The classic Nokia 3310 Snake, recreated for the browser. Monochrome graphics, chunky pixels, free to play.">
   <meta property="og:image" content="https://gamevolt.io/assets/thumbnails/snake.webp">
   <meta property="og:image:width" content="1792">
   <meta property="og:image:height" content="1008">
@@ -55,7 +55,7 @@
     "@type": "VideoGame",
     "name": "Nokia 3310 Snake",
     "alternateName": "Snake (Nokia)",
-    "description": "Pixel-perfect browser recreation of the original 1999 Nokia 3310 Snake game. Monochrome graphics, chunky pixels, original speed curve, and the same wraparound-free gameplay that made it the most-played game of its era.",
+    "description": "Browser recreation of the classic Nokia 3310 Snake game. Monochrome graphics, chunky pixels, a rising speed curve and hard walls, playable free on phone or desktop.",
     "url": "https://gamevolt.io/snake/nokia-3310/",
     "image": "https://gamevolt.io/assets/thumbnails/snake.webp",
     "genre": ["Arcade", "Retro", "Classic"],
@@ -138,14 +138,23 @@
 
     main { max-width: 880px; margin: 0 auto; padding: 24px; }
 
-    .hero { text-align: center; padding: 32px 0 8px; }
-    .hero h1 { font-family: 'Fredoka', sans-serif; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; margin-bottom: 16px; background: linear-gradient(135deg, #fff 0%, #c4b5fd 50%, #9bbc0f 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.2; }
-    .hero p.lede { font-size: 1.05rem; color: var(--text-medium); max-width: 620px; margin: 0 auto; }
+    .hero { text-align: center; padding: 8px 0 14px; }
+    .hero h1 { font-family: 'Fredoka', sans-serif; font-size: clamp(1.5rem, 3.4vw, 2.2rem); font-weight: 700; margin-bottom: 0; background: linear-gradient(135deg, #fff 0%, #c4b5fd 50%, #9bbc0f 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.2; }
 
-    .play-cta-block { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 32px 0 40px; }
-    .play-cta { display: inline-flex; align-items: center; gap: 12px; background: var(--bg-gradient); color: white; text-decoration: none; padding: 16px 36px; border-radius: var(--radius-md); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.5px; box-shadow: var(--glow-primary); transition: transform 0.2s, box-shadow 0.2s; }
-    .play-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(124, 92, 252, 0.4); }
-    .play-cta-hint { font-size: 0.85rem; color: var(--text-muted); }
+    .snake-stage { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: calc(100vh - 170px); min-height: 300px; margin: 0 auto; border-radius: var(--radius-xl); overflow: hidden; background: #0b0b14; border: 1px solid var(--border-subtle); box-shadow: var(--shadow-card); }
+    .snake-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .snake-play { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-decoration: none; color: var(--nokia-dark); background: radial-gradient(ellipse at 50% 40%, #b5cf3a 0%, var(--nokia-green) 55%, #7f9c0c 100%); font-family: monospace; }
+    .snake-play-art { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .snake-play-score { font-size: 0.85rem; letter-spacing: 3px; }
+    .snake-play-snake { font-size: clamp(1.4rem, 4vw, 2.2rem); letter-spacing: -2px; line-height: 1; }
+    .snake-play-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 240px; min-height: 64px; padding: 16px 34px; border-radius: var(--radius-md); background: var(--nokia-dark); color: var(--nokia-green); font-family: 'Fredoka', sans-serif; font-size: clamp(1.35rem, 3.4vw, 1.75rem); font-weight: 700; letter-spacing: 2px; box-shadow: 0 6px 0 #061f06, 0 10px 28px rgba(0, 0, 0, 0.35); transition: transform 0.15s, box-shadow 0.15s; }
+    .snake-play:hover .snake-play-btn, .snake-play:focus-visible .snake-play-btn { transform: translateY(-2px); box-shadow: 0 8px 0 #061f06, 0 14px 32px rgba(0, 0, 0, 0.4); }
+    .snake-play:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+    .snake-play-hint { font-size: 0.85rem; text-align: center; }
+    .stage-links { display: flex; justify-content: center; gap: 10px; margin: 12px 0 8px; font-size: 0.9rem; color: var(--text-muted); }
+    .stage-links a { color: var(--primary-light); text-decoration: none; font-weight: 600; }
+    .stage-links a:hover { text-decoration: underline; }
+    .lede { font-size: 1rem; color: var(--text-medium); max-width: 640px; margin: 8px auto 28px; text-align: center; }
 
     article { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 36px; backdrop-filter: blur(10px); }
     article h2 { font-family: 'Fredoka', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--text-bright); margin: 28px 0 12px; }
@@ -179,7 +188,9 @@
       .logo-text { font-size: 1.5rem; }
       main { padding: 16px; }
       article { padding: 24px 20px; }
-      .hero { padding: 16px 0 4px; }
+      .hero { padding: 0 0 10px; }
+      .snake-stage { aspect-ratio: 4 / 3.4; min-height: 0; }
+      .snake-play-btn { min-width: 0; width: 100%; max-width: 300px; }
     }
   </style>
 </head>
@@ -204,14 +215,26 @@
 
   <main>
     <section class="hero">
-      <h1>Nokia Snake Online — the Original 3310 Game, Free, No Download</h1>
-      <p class="lede">The classic Nokia Snake, playable online: a pixel-perfect browser recreation of the original 1999 Nokia 3310 game. Monochrome graphics, chunky pixels, the same speed curve and the same single-step movement that made Snake on a Nokia the most-played video game of its era.</p>
+      <h1>Nokia Snake Online — Play 3310 Snake Free</h1>
     </section>
 
-    <div class="play-cta-block">
-      <a class="play-cta" href="/snake/?mode=nokia">▶&nbsp; Play Nokia Mode</a>
-      <span class="play-cta-hint">Starts in <strong>Nokia Mode</strong> — no menu, no download</span>
+    <div class="snake-stage" id="snakeStage">
+      <a class="snake-play" id="snakePlay" href="/snake/?mode=nokia">
+        <span class="snake-play-art" aria-hidden="true">
+          <span class="snake-play-score">SCORE 0000</span>
+          <span class="snake-play-snake">▮▮▮▮▮▮▮▮&nbsp;&nbsp;&nbsp;&nbsp;▪</span>
+        </span>
+        <span class="snake-play-btn">▶&nbsp; PLAY SNAKE</span>
+        <span class="snake-play-hint">Nokia mode · arrow keys or swipe · free, no download</span>
+      </a>
     </div>
+    <p class="stage-links">
+      <a href="/snake/?mode=nokia">Open full screen</a>
+      <span aria-hidden="true">·</span>
+      <a href="/snake/">All three Snake modes</a>
+    </p>
+
+    <p class="lede">The classic Nokia 3310 Snake in your browser: green LCD screen, chunky pixels, hard walls and the old speed curve. Scroll down for the history, controls and high-score tips.</p>
 
     <article>
       <h2>What makes this Nokia 3310 Snake</h2>
@@ -294,5 +317,38 @@
     <a href="/privacy/">Privacy</a>
     <div style="margin-top:12px">&copy; GameVolt. Made with love in Sweden.</div>
   </footer>
+  <script>
+  // Game first: on a desktop-sized screen with a mouse, PLAY SNAKE loads the
+  // game right here; on a phone the same link opens it full screen, which
+  // leaves room to swipe. The iframe's GA4 events (game_start etc.) arrive by
+  // postMessage and are forwarded to this page's gtag, as the portal does.
+  (function () {
+    var play = document.getElementById('snakePlay');
+    var stage = document.getElementById('snakeStage');
+    var frame = null;
+    function inline() {
+      try { return window.innerWidth >= 760 && window.matchMedia('(pointer: fine)').matches; } catch (e) { return false; }
+    }
+    play.addEventListener('click', function (e) {
+      if (!inline() || frame) return;
+      e.preventDefault();
+      frame = document.createElement('iframe');
+      frame.src = '/snake/?mode=nokia';
+      frame.title = 'Nokia Snake';
+      frame.allow = 'autoplay; fullscreen; gamepad';
+      frame.addEventListener('load', function () { try { frame.contentWindow.focus(); } catch (err) {} });
+      stage.innerHTML = '';
+      stage.appendChild(frame);
+      frame.focus();
+      if (typeof gtag === 'function') gtag('event', 'select_content', { content_type: 'game', item_id: 'snake-nokia-inline' });
+    });
+    window.addEventListener('message', function (event) {
+      if (!frame || event.origin !== window.location.origin || event.source !== frame.contentWindow) return;
+      if (event.data && event.data.type === 'gamevolt_ga4' && typeof gtag === 'function') {
+        gtag('event', event.data.event, event.data.params || {});
+      }
+    });
+  })();
+  </script>
 </body>
 </html>
