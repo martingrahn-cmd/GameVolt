@@ -83,6 +83,12 @@
             desktop: 'A / D or Left / Right steer. W / Up / Space jumps; hold to float. S / Down ducks or dives. P / Esc pauses.',
             tip: 'The game’s Guide tab explains obstacles, boosts and scoring.'
         },
+        'cube-snake': {
+            goal: 'Steer a snake across the six faces of a cube, eat what each level asks for, and never run into your own tail.',
+            touch: 'Swipe up, down, left or right to turn. The directions follow the screen, even when the cube turns.',
+            desktop: 'Arrow keys or WASD steer; a gamepad works too. Esc or P pauses.',
+            tip: 'Crawl over an edge and the camera turns with you — plan your next turn before you reach the corner.'
+        },
         'color-gate': {
             goal: 'Bounce up through spinning rings, bars and crosses — pass only through your own color — and collect stars.',
             touch: 'Tap anywhere to bounce. Touch a color orb to switch color. After losing a life, tap to continue from the last checkpoint.',
