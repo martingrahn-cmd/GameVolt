@@ -831,7 +831,8 @@
             line-height: 0.96;
         }
 
-        .screen h1 span {
+        .screen h1 span,
+        .screen h2:where(.title-wordmark, .menu-wordmark) span {
             display: block;
             color: #ffd363;
         }
@@ -839,12 +840,12 @@
         /* The title screen already showed the full lockup, so the menu
            keeps a compact one-line version and gives the room to the
            level list instead. */
-        .screen h1.menu-wordmark {
+        .screen h2.menu-wordmark {
             margin-top: calc(4px * var(--game-scale));
             font-size: max(21px, calc(26px * var(--game-scale)));
         }
 
-        .screen h1.menu-wordmark span {
+        .screen h2.menu-wordmark span {
             display: inline;
         }
 
@@ -3801,9 +3802,9 @@
                 <div class="title-stage">
                     <div class="title-plate">
                         <p class="title-eyebrow">A heist, from underneath</p>
-                        <h1 class="title-wordmark">
+                        <h2 class="title-wordmark">
                             <span>Manny</span><b>the Mole</b>
-                        </h1>
+                        </h2>
                         <p class="title-tagline">
                             A mole. A drill. Somebody else&#39;s safe.
                         </p>
@@ -3835,7 +3836,7 @@
             <section id="screenMenu" class="screen" aria-label="Main menu">
                 <div class="screen-panel screen-panel--menu">
                     <p class="eyebrow">Vault Run</p>
-                    <h1 class="menu-wordmark">Manny <span>the Mole</span></h1>
+                    <h2 class="menu-wordmark">Manny <span>the Mole</span></h2>
                     <p class="screen-copy">Pick a level and dig your way down to the safe.</p>
                     <div class="level-select-heading">
                         <p id="levelSelectTitle" class="level-select-title">Select level</p>
