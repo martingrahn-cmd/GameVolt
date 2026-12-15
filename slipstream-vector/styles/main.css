@@ -539,7 +539,7 @@ body.reduced-motion .banter-chip.leaving { animation: none; opacity: 0; }
     linear-gradient(180deg, rgba(18, 5, 46, 0.92), rgba(18, 5, 46, 0.78));
   backdrop-filter: blur(2px);
 }
-#overlay h1 {
+#overlay h2 {
   font-family: 'Orbitron', monospace; font-weight: 800;
   font-style: italic;
   font-size: clamp(40px, 7vw, 92px);
@@ -746,7 +746,7 @@ body.reduced-motion .banter-chip.leaving { animation: none; opacity: 0; }
 /* ---- console-style title gate + menu motion ---- */
 /* Intro: only the title + PRESS START; the menu is hidden until you start. */
 #overlay.intro { justify-content: center; gap: 36px; }
-#overlay.intro h1 { font-size: clamp(54px, 9vw, 120px); }
+#overlay.intro h2 { font-size: clamp(54px, 9vw, 120px); }
 #overlay.intro .mode-strip,
 #overlay.intro .menu-cards,
 #overlay.intro > .press,
@@ -939,7 +939,7 @@ body.reduced-motion #lock-warn.seek, body.reduced-motion #lock-warn.locked { ani
 
 /* ===================== "THE BAY" console menu ===================== */
 #canvas-pool { position: absolute; left: -9999px; top: -9999px; }
-#overlay:not(.intro) > h1 { display: none; }
+#overlay:not(.intro) > h2 { display: none; }
 #overlay.intro #console, #overlay.intro .keys-hint { display: none; }
 #overlay:not(.intro) .keys-hint { position: absolute; bottom: 10px; left: 280px; right: 30px; text-align: center; margin: 0; }
 
