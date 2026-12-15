@@ -5,8 +5,16 @@
     <link>https://gamevolt.io/news/</link>
     <description>New game launches, major updates and features from GameVolt — free original browser games.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 24 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://gamevolt.io/news/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>New game: Cube Snake — crawl, wrap, turn the world</title>
+      <link>https://gamevolt.io/news/cube-snake-launch/</link>
+      <guid isPermaLink="true">https://gamevolt.io/news/cube-snake-launch/</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Cube Snake is live — a 3D snake game on the six faces of a cube. Crawl over an edge and the world turns with you. 48 levels across six worlds, Endless in a neon arena, a Daily Challenge with the same gems for everyone, and online versus with room codes. Free in your browser.</description>
+    </item>
 
     <item>
       <title>Color Gate is live — one tap, four colours, five neon zones</title>

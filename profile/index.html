@@ -1051,6 +1051,7 @@
                         <a href="/chrome-circuit/">Chrome Circuit</a>
                         <a href="/slipstream-vector/">Slipstream Vector</a>
                         <a href="/short-circuit/">Short Circuit</a>
+                        <a href="/cube-snake/">Cube Snake</a>
                         <a href="/manny-the-mole/">Manny the Mole</a>
                         <a href="/hoverdash/">HoverDash</a>
                         <a href="/vector-hexagon/">Vector Hexagon</a>
@@ -1117,6 +1118,7 @@
             'manny-the-mole': 'Manny the Mole',
             'vector-hexagon': 'Vector Hexagon',
             'color-gate': 'Color Gate',
+            'cube-snake': 'Cube Snake',
             breakout: 'Breakout',
             hoverdash: 'HoverDash',
             snake: 'Snake Neo',
@@ -1147,6 +1149,7 @@
             'manny-the-mole': '/manny-the-mole/og-image.png',
             'vector-hexagon': '/vector-hexagon/og-image.png',
             'color-gate': '/assets/thumbnails/color-gate.webp',
+            'cube-snake': '/assets/thumbnails/cube-snake.webp',
             breakout: '/assets/thumbnails/breakout.webp',
             hoverdash: '/assets/thumbnails/hoverdash.webp',
             snake: '/assets/thumbnails/snake.webp',
@@ -1169,6 +1172,39 @@
 
         // Full trophy catalog — all definitions from all games
         var TROPHY_CATALOG = {
+            'cube-snake': [
+                { id:'cube-snake-first_bite', icon:'🍎', name:'First Bite', desc:'Eat your first snack', tier:'bronze' },
+                { id:'cube-snake-first_win', icon:'🏁', name:'Off You Go', desc:'Complete a level', tier:'bronze' },
+                { id:'cube-snake-around_bend', icon:'🧊', name:'Around the Bend', desc:'Crawl over an edge onto another face', tier:'bronze' },
+                { id:'cube-snake-three_stars', icon:'⭐', name:'Star Pupil', desc:'Earn 3 stars on a level', tier:'bronze' },
+                { id:'cube-snake-garden_done', icon:'🌳', name:'Green Thumb', desc:'Complete The Garden', tier:'bronze' },
+                { id:'cube-snake-ice_done', icon:'❄️', name:'Cool Customer', desc:'Complete Frost Peaks', tier:'bronze' },
+                { id:'cube-snake-ocean_done', icon:'🐚', name:'Sea Legs', desc:'Complete Coral Lagoon', tier:'bronze' },
+                { id:'cube-snake-slide', icon:'⛸️', name:'Slip ’n’ Slide', desc:'Slide across the ice', tier:'bronze' },
+                { id:'cube-snake-thin_ice', icon:'💧', name:'Skating on Thin Ice', desc:'Leave a hole in the thin ice behind you', tier:'bronze' },
+                { id:'cube-snake-current', icon:'🌊', name:'Go With the Flow', desc:'Get carried along by a current', tier:'bronze' },
+                { id:'cube-snake-portal', icon:'🌀', name:'Now You See Me', desc:'Travel through a portal', tier:'bronze' },
+                { id:'cube-snake-delivery', icon:'🔑', name:'Special Delivery', desc:'Deliver a key to its gate', tier:'bronze' },
+                { id:'cube-snake-close_call', icon:'😅', name:'Close Call', desc:'Steer away at the very last moment', tier:'bronze' },
+                { id:'cube-snake-endless_10', icon:'💎', name:'Getting Longer', desc:'Eat 10 gems in one Endless run', tier:'bronze' },
+                { id:'cube-snake-lever', icon:'⚙️', name:'Pull the Lever', desc:'Turn a band of the machine with a button', tier:'bronze' },
+                { id:'cube-snake-lava_done', icon:'🌋', name:'Fireproof', desc:'Complete Lava Lands', tier:'silver' },
+                { id:'cube-snake-space_done', icon:'🚀', name:'Spaced Out', desc:'Complete Deep Space', tier:'silver' },
+                { id:'cube-snake-stars_50', icon:'🌟', name:'Star Collector', desc:'Earn 50 stars', tier:'silver' },
+                { id:'cube-snake-world_perfect', icon:'🏅', name:'Perfectionist', desc:'Earn every star in one world', tier:'silver' },
+                { id:'cube-snake-endless_25', icon:'🐍', name:'Long Snake', desc:'Eat 25 gems in one Endless run', tier:'silver' },
+                { id:'cube-snake-eat_500', icon:'🍽️', name:'Bottomless', desc:'Eat 500 snacks in total', tier:'silver' },
+                { id:'cube-snake-portal_100', icon:'✨', name:'Frequent Flyer', desc:'Travel through portals 100 times', tier:'silver' },
+                { id:'cube-snake-keys_25', icon:'🗝️', name:'Courier', desc:'Deliver 25 keys', tier:'silver' },
+                { id:'cube-snake-untouchable', icon:'🛡️', name:'Untouchable', desc:'Complete 10 levels in a row without crashing', tier:'silver' },
+                { id:'cube-snake-levers_50', icon:'🔧', name:'Machinist', desc:'Press the machine’s buttons 50 times', tier:'silver' },
+                { id:'cube-snake-machine_done', icon:'🏭', name:'The Machine Is Yours', desc:'Complete The Machine', tier:'gold' },
+                { id:'cube-snake-all_stars', icon:'🌌', name:'Starry Sky', desc:'Earn every star in the game', tier:'gold' },
+                { id:'cube-snake-endless_40', icon:'👑', name:'Serpent King', desc:'Eat 40 gems in one Endless run', tier:'gold' },
+                { id:'cube-snake-heart_perfect', icon:'❤️', name:'Heart Surgeon', desc:'Earn 3 stars on Heart of the Machine', tier:'gold' },
+                { id:'cube-snake-iron_snake', icon:'🔩', name:'Iron Snake', desc:'Complete 25 levels in a row without crashing', tier:'gold' },
+                { id:'cube-snake-cube_master', icon:'💎', name:'Cube Master', desc:'Unlock all 30 other trophies', tier:'platinum' }
+            ],
             'mini-mayhem': [
                 { id:'mini-mayhem-first_hole', icon:'⛳', name:'Holed Out!', desc:'Sink the ball for the first time', tier:'bronze' },
                 { id:'mini-mayhem-first_par', icon:'🏌️', name:'On Par', desc:'Finish a hole on par or better', tier:'bronze' },

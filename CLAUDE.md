@@ -12,7 +12,7 @@ This file has twice carried a wrong claim about this domain, in both directions,
 
 Consequence for analytics: the self-referral that polluted GA4 has stopped at source. Over 2026-10-27–11-23 it was 165 sessions at a 2-second average and 13.9% engagement — it was never real traffic, so nothing of value was lost. Historic referral traffic from pulsegames.eu in any pre-December window is still unattributed noise, not discovery; don't read it as a channel.
 
-**Game count: 29 live portal games**. The GAMEVOLT.md catalog has 30 rows but #7 Flappy Bird is the 404 easter egg, not a portal game. See the note under "Game Catalog" in GAMEVOLT.md before quoting or changing any game count.
+**Game count: 30 live portal games**. The GAMEVOLT.md catalog has 31 rows but #7 Flappy Bird is the 404 easter egg, not a portal game. See the note under "Game Catalog" in GAMEVOLT.md before quoting or changing any game count.
 
 ## Rules
 
