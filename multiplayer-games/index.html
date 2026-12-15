@@ -57,10 +57,10 @@
             "@type": "ItemList",
             "itemListElement": [
                 {
-                    "@type": "VideoGame", "position": 1, "name": "Mini Mayhem",
-                    "description": "Toy-like 3D mini golf across four worlds — up to four players online with a room code, all at once with ghost balls or turn by turn",
-                    "url": "https://gamevolt.io/mini-mayhem/",
-                    "genre": ["Sports", "Mini golf", "Arcade", "Multiplayer"], "gamePlatform": "Web Browser",
+                    "@type": "VideoGame", "position": 1, "name": "Connect 4",
+                    "description": "The four-in-a-row classic online — share a room code and play a friend on any device, with in-room rematches",
+                    "url": "https://gamevolt.io/connect4/",
+                    "genre": ["Board", "Strategy", "Multiplayer"], "gamePlatform": "Web Browser",
                     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
                 },
                 {
@@ -78,10 +78,10 @@
                     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
                 },
                 {
-                    "@type": "VideoGame", "position": 4, "name": "Connect 4",
-                    "description": "The four-in-a-row classic online — share a room code and play a friend on any device, with in-room rematches",
-                    "url": "https://gamevolt.io/connect4/",
-                    "genre": ["Board", "Strategy", "Multiplayer"], "gamePlatform": "Web Browser",
+                    "@type": "VideoGame", "position": 4, "name": "Mini Mayhem",
+                    "description": "Toy-like 3D mini golf across four worlds — up to four players online with a room code, all at once with ghost balls or turn by turn",
+                    "url": "https://gamevolt.io/mini-mayhem/",
+                    "genre": ["Sports", "Mini golf", "Arcade", "Multiplayer"], "gamePlatform": "Web Browser",
                     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
                 },
                 {
@@ -242,7 +242,7 @@
         .breadcrumb a:hover { color: var(--primary-light); }
         .breadcrumb span { margin: 0 8px; }
 
-        .category-hero { padding: 48px 24px 32px; text-align: center; }
+        .category-hero { padding: 28px 24px 20px; text-align: center; }
         .category-hero h1 { font-family: 'Fredoka', sans-serif; font-size: 2.5rem; font-weight: 700; margin-bottom: 12px; background: linear-gradient(135deg, var(--text-bright) 0%, #c4b5fd 50%, #38bdf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
         .category-hero p { font-size: 1.1rem; color: var(--text-medium); max-width: 600px; margin: 0 auto; }
 
@@ -267,6 +267,12 @@
         .play-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--bg-gradient); color: white; padding: 12px 24px; border-radius: var(--radius-md); font-weight: 700; font-size: 0.95rem; transition: all 0.3s; text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
         .game-card:hover .play-btn { box-shadow: 0 4px 20px rgba(124, 92, 252, 0.4); }
 
+        /* The four online games come first, each one tap from playing. */
+        .games-grid-online { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+        .games-grid-online .game-info { display: flex; flex-direction: column; flex: 1; padding: 14px; }
+        .games-grid-online .game-description { margin-bottom: 14px; }
+        .games-grid-online .play-btn { margin-top: auto; width: 100%; min-height: 48px; font-size: 1rem; }
+        @media (max-width: 1000px) { .games-grid-online { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         .seo-content { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 40px; backdrop-filter: blur(10px); margin-bottom: 48px; }
         .seo-content h2 { font-family: 'Fredoka', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--text-bright); margin: 24px 0 12px; }
         .seo-content h2:first-child { margin-top: 0; }
@@ -301,10 +307,16 @@
             .header-content { padding: 12px 16px; }
             .nav-links { display: none; }
             .logo-text { font-size: 1.5rem; }
-            .category-hero { padding: 32px 16px 24px; }
+            .category-hero { padding: 16px 16px 12px; }
             .category-hero h1 { font-size: 1.8rem; }
             main { padding: 16px 16px 32px; }
             .games-grid { grid-template-columns: 1fr; gap: 16px; }
+            .games-grid-online { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .games-grid-online .game-info { padding: 10px; }
+            .games-grid-online .game-title { font-size: 1.05rem; margin-bottom: 4px; }
+            .games-grid-online .game-description { font-size: 0.8rem; line-height: 1.4; margin-bottom: 10px; }
+            .games-grid-online .play-btn { min-height: 44px; padding: 10px 8px; font-size: 0.9rem; }
+            .grid-section-title { font-size: 1.05rem; margin: 8px 0 12px; }
             .seo-content { padding: 24px 20px; }
             .category-nav { padding: 24px 16px; }
             .footer-top { flex-direction: column; }
@@ -335,75 +347,50 @@
 
     <section class="category-hero">
         <h1>Free Multiplayer Games</h1>
-        <p>Play with friends — online with a room code or invite link, or shoulder to shoulder on one screen. Free in your browser.</p>
+        <p>Pick a game, share a room code, play. No download, no signup.</p>
     </section>
 
     <main>
-        <div class="seo-content" style="margin-bottom:32px">
-            <p>GameVolt's multiplayer games need no accounts, no apps and no friend lists. Online games work with a simple <strong>4-character room code</strong>: one player creates a room, the other types the code — or just taps an <strong>invite link</strong> — and you're playing together in real time across any devices. Prefer the couch? Several games offer classic same-screen multiplayer too.</p>
-        </div>
-
         <h2 class="grid-section-title"><span class="grid-section-icon">🌐</span> Online Multiplayer — Room Codes &amp; Invite Links</h2>
-        <div class="games-grid">
-            <a href="/play/?game=mini-mayhem" class="game-card">
+        <div class="games-grid games-grid-online">
+            <a href="/play/?game=connect4" class="game-card">
                 <div class="game-thumbnail">
-                    <img src="/assets/thumbnails/mini-mayhem.webp" alt="A golf ball at the loop beside a giant tree on a floating island in Mini Mayhem's Cloud Forest, under a pink sky">
-                    <span class="game-badge new">NEW</span>
+                    <img src="/assets/thumbnails/connect4-thumbnail.webp" alt="Play Connect 4 online multiplayer free" width="480" height="270" fetchpriority="high">
                 </div>
                 <div class="game-info">
-                    <h3 class="game-title">Mini Mayhem</h3>
-                    <p class="game-description">Toy-like 3D mini golf across four worlds. Up to four players join with a room code; the host picks the holes and whether everyone plays at once, with the others' balls shown as ghost balls, or turn by turn. Send emoji reactions as you go.</p>
-                    <div class="game-tags">
-                        <span class="tag">Mini Golf</span>
-                        <span class="tag">3D</span>
-                        <span class="tag">Multiplayer</span>
-                    </div>
-                    <span class="play-btn">&#9654; Play Now</span>
+                    <h3 class="game-title">Connect 4</h3>
+                    <p class="game-description">Four in a row against a friend online, on one screen, or vs the AI.</p>
+                    <span class="play-btn">&#9654; Play Connect 4</span>
                 </div>
             </a>
             <a href="/play/?game=spinburn" class="game-card">
                 <div class="game-thumbnail">
-                    <img src="/spinburn/og-image.png" alt="Play Spinburn Online Multiplayer Free" fetchpriority="high">
+                    <img src="/spinburn/og-image.png" alt="Play Spinburn online multiplayer free" width="480" height="270" fetchpriority="high">
                 </div>
                 <div class="game-info">
                     <h3 class="game-title">Spinburn</h3>
-                    <p class="game-description">2.5D arcade table tennis with a neon tournament feel. Rally, spin and smash to first-to-11 — online via room code or one-tap invite link, rematch in the same room. Also a Punch-Out-style campaign ladder vs three AI difficulties.</p>
-                    <div class="game-tags">
-                        <span class="tag">Real-Time</span>
-                        <span class="tag">Arcade</span>
-                        <span class="tag">Table Tennis</span>
-                    </div>
-                    <span class="play-btn">&#9654; Play Now</span>
+                    <p class="game-description">Real-time arcade table tennis. First to 11, rematch in the same room.</p>
+                    <span class="play-btn">&#9654; Play Spinburn</span>
                 </div>
             </a>
             <a href="/play/?game=gridburn" class="game-card">
                 <div class="game-thumbnail">
-                    <img src="/gridburn/og-image.png" alt="Play Gridburn Online Multiplayer Free" fetchpriority="high">
+                    <img src="/gridburn/og-image.png" alt="Play Gridburn online multiplayer free" width="480" height="270">
                 </div>
                 <div class="game-info">
                     <h3 class="game-title">Gridburn</h3>
-                    <p class="game-description">Tron-style light-cycle duels in real time. Burn a glowing trail into a neon synthwave arena and box in your rival — online via room code or one-tap invite link, best of 5 rounds, rematch in the same room. Also three AI difficulties and 2-player local.</p>
-                    <div class="game-tags">
-                        <span class="tag">Real-Time</span>
-                        <span class="tag">Arcade</span>
-                        <span class="tag">Neon</span>
-                    </div>
-                    <span class="play-btn">&#9654; Play Now</span>
+                    <p class="game-description">Tron-style light-cycle duels. Box in your rival, best of five.</p>
+                    <span class="play-btn">&#9654; Play Gridburn</span>
                 </div>
             </a>
-            <a href="/play/?game=connect4" class="game-card">
+            <a href="/play/?game=mini-mayhem" class="game-card">
                 <div class="game-thumbnail">
-                    <img src="/assets/thumbnails/connect4-thumbnail.webp" alt="Play Connect 4 Online Multiplayer Free">
+                    <img src="/assets/thumbnails/mini-mayhem.webp" alt="A golf ball at the loop beside a giant tree on a floating island in Mini Mayhem's Cloud Forest, under a pink sky" width="480" height="270">
                 </div>
                 <div class="game-info">
-                    <h3 class="game-title">Connect 4</h3>
-                    <p class="game-description">The four-in-a-row classic, online. Create a room, share the code, and drop discs against a friend on any device — with in-room rematches and alternating first moves. Also five AI levels and pass-and-play on one screen.</p>
-                    <div class="game-tags">
-                        <span class="tag">Turn-Based</span>
-                        <span class="tag">Strategy</span>
-                        <span class="tag">Board</span>
-                    </div>
-                    <span class="play-btn">&#9654; Play Now</span>
+                    <h3 class="game-title">Mini Mayhem</h3>
+                    <p class="game-description">3D mini golf for up to four players online, all at once or turn by turn.</p>
+                    <span class="play-btn">&#9654; Play Mini Mayhem</span>
                 </div>
             </a>
         </div>
@@ -442,10 +429,12 @@
 
         <div class="seo-content">
             <h2>Play Multiplayer Games Free — No Accounts, No Apps</h2>
+            <p>GameVolt's multiplayer games need no accounts, no apps and no friend lists. Online games work with a simple <strong>4-character room code</strong>: one player creates a room, the other types the code — or just taps an <strong>invite link</strong> — and you're playing together in real time across any devices. Prefer the couch? Several games offer classic same-screen multiplayer too.</p>
             <p>Most online multiplayer means installing a launcher, making an account and adding friends. GameVolt skips all of it: our online games connect players with nothing but a <strong>room code</strong>. One player hits Create Room and gets a 4-character code; the other types it in — or opens the <strong>invite link</strong> — and the match starts. It works between any devices: phone against laptop, tablet against desktop.</p>
 
             <h2>Real-Time and Turn-Based</h2>
             <p><a href="/spinburn/">Spinburn</a> is real-time too: 2.5D arcade table tennis where you rally, spin and smash to first-to-11, both paddles perfectly in sync. <a href="/gridburn/">Gridburn</a> is real-time: two light cycles ride at once, both screens perfectly in sync, and one wrong turn ends the round. <a href="/connect4/">Connect 4</a> is turn-based: drop your disc, watch your friend think. <a href="/mini-mayhem/">Mini Mayhem</a> does both for up to four players: the host picks the holes and whether everyone plays at once, with the others' balls shown as ghost balls, or takes turns in a random order that rotates every hole. All use best-of series or in-room rematches, so a quick game turns into a proper session.</p>
+            <p>Each online game also works without a friend to hand. Connect 4 has five AI levels and pass-and-play on one screen; Spinburn has a Punch-Out-style campaign ladder against three AI difficulties; Gridburn has three AI difficulties and local 2-player; and in Mini Mayhem you can play all 24 holes solo and send emoji reactions when you do play together.</p>
 
             <h2>Couch Multiplayer Still Counts</h2>
             <p>Sometimes the best multiplayer is one screen and two players. <a href="/asteroid-storm/">Asteroid Storm</a> has full co-op with two ships on screen, and <a href="/type-or-die/">Type or Die</a> runs hot-seat typing races. Gridburn and Connect 4 both offer local 2-player on one device too — same keyboard or two gamepads.</p>
