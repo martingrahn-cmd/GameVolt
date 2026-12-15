@@ -201,8 +201,47 @@ export class Game {
 
         // Normal gameplay
         if (this.state === "playing" && this.snake) {
+            if (this.waitingForFirstMove) this._releaseFirstMove();
             this.snake.setDir(dir);
         }
+    }
+
+    // ------------------------------------------------------------
+    // HOLD FOR FIRST MOVE
+    // A ?mode= deep link starts the run with no menu click, so the snake
+    // used to set off while the page was still settling and hit the wall
+    // ~2 seconds later, before most visitors had touched anything. Hold it
+    // still until the first direction (or a tap on the prompt).
+    // ------------------------------------------------------------
+    holdForFirstMove() {
+        this.waitingForFirstMove = true;
+        let el = document.getElementById("snakeReadyPrompt");
+        if (!el) {
+            el = document.createElement("button");
+            el.id = "snakeReadyPrompt";
+            el.type = "button";
+            el.style.cssText = "position:fixed;left:50%;bottom:12%;transform:translateX(-50%);z-index:50;" +
+                "padding:14px 22px;border:2px solid currentColor;border-radius:10px;background:rgba(0,0,0,.72);" +
+                "color:#c7f0a0;font:700 16px/1.3 monospace;letter-spacing:.04em;text-align:center;cursor:pointer;" +
+                "max-width:90vw;touch-action:manipulation";
+            el.addEventListener("click", () => this._releaseFirstMove());
+            document.body.appendChild(el);
+        }
+        let coarse = false;
+        try { coarse = window.matchMedia("(pointer: coarse)").matches; } catch (e) { /* old browser */ }
+        el.textContent = coarse ? "Swipe or tap here to start" : "Press an arrow key to start";
+        el.style.display = "";
+    }
+
+    _releaseFirstMove() {
+        if (!this.waitingForFirstMove) return;
+        this.waitingForFirstMove = false;
+        const el = document.getElementById("snakeReadyPrompt");
+        if (el) el.style.display = "none";
+        // Run time counts from the first move, not from page load.
+        if (this.scoring && "startTime" in this.scoring) this.scoring.startTime = Date.now();
+        this.last = performance.now();
+        if (window.GameVoltTracker && window.GameVoltTracker.play) window.GameVoltTracker.play();
     }
 
     _handleAction(action) {
@@ -300,6 +339,12 @@ export class Game {
         // Don't update if paused or game over
         if (this.state !== "playing") {
             // Still render (frozen frame, but background still animates)
+            this._render();
+            return;
+        }
+
+        // Waiting for the first move after a deep-link start: draw, don't move.
+        if (this.waitingForFirstMove) {
             this._render();
             return;
         }

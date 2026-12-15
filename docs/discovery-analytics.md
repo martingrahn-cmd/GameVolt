@@ -18,7 +18,9 @@ The same entry fields also accompany the game's other forwarded GA4 events.
 
 `selection_source` values:
 
-- `martins_picks`, `daily_challenges`, `catalog`: the three main homepage entries.
+- `most_played`: the "Most played right now" row at the top of the homepage (added Dec 2026).
+- `martins_picks`, `daily_challenges`, `catalog`: the main homepage entries.
+- `flagship`: the Slipstream Vector banner (below the catalog since Dec 2026).
 - `continue_playing`, `favorites`, `new_games`: other homepage sections.
 - `sidebar`: another game selected from the player.
 - `direct`: no recognized portal entry label, including other pages and search.

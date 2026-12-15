@@ -8,7 +8,7 @@ if (window.__snakeLoopId) {
     window.__snakeLoopId = null;
 }
 
-import { Game } from "./game.js?v=1.9";
+import { Game } from "./game.js?v=1.10";
 import { MenuScreen } from "./menu.js?v=1.9";
 import { recordRun, initSnakeAchievements } from "./achievements.js?v=1.9";
 import { Input } from "./input.js?v=1.9";
@@ -614,6 +614,7 @@ window.addEventListener("load", async () => {
         // MENU
         console.log("📋 Showing menu...");
         const menu = new MenuScreen();
+        const deepLinked = !!MenuScreen.requestedMode();
         const mode = await menu.show();
         console.log(`🎮 Selected mode: ${mode}`);
 
@@ -641,6 +642,8 @@ window.addEventListener("load", async () => {
         console.log("🎯 Starting game...");
         await g.init(canvas);
         console.log("✅ Game initialized!");
+        // No menu click happened, so nobody is ready yet: wait for the first move.
+        if (deepLinked) g.holdForFirstMove();
         
         // Start music for Neo mode only
         if (mode === "neo") {

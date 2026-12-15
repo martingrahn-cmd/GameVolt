@@ -751,7 +751,7 @@
             .gamepad-bp-prompt { animation: none; }
         }
 
-        /* Slipstream Vector is the portal's flagship: a full-width playable release. */
+        /* Slipstream Vector flagship banner. Moved below the catalog (Dec 2026) until its short play times are diagnosed. */
         .flagship-feature { margin: 0 0 32px; }
         .flagship-link { position: relative; display: block; min-height: 480px; overflow: hidden; border: 1px solid rgba(0,240,255,.35); border-radius: 22px; background: #09031b; color: #fff; text-decoration: none; box-shadow: 0 24px 70px rgba(0,0,0,.32), 0 0 42px rgba(0,240,255,.08); }
         .flagship-link:focus-visible { outline: 3px solid #00f0ff; outline-offset: 5px; }
@@ -775,7 +775,7 @@
         }
 
         /* Compact introduction: keep the first games in the first viewport. */
-        /* Just added: Mini Mayhem (Haunted Harbour art for Halloween), on its key art, copy on the right like the flagship. */
+        /* Mini Mayhem feature, on its key art, copy on the right like the flagship. Sits below the catalog. */
         .chrome-feature { margin: 0 0 32px; }
         .chrome-feature-link { position: relative; display: block; min-height: 420px; overflow: hidden; border: 1px solid rgba(255,204,50,.35); border-radius: 20px; background: #140b1d; color: #fff; text-decoration: none; box-shadow: 0 24px 70px rgba(0,0,0,.3), 0 0 42px rgba(255,170,40,.08); }
         .chrome-feature-link:focus-visible { outline: 3px solid #ffcc32; outline-offset: 5px; }
@@ -1394,6 +1394,38 @@
         .game-card:nth-child(7) { animation-delay: 0.35s; }
         .game-card:nth-child(8) { animation-delay: 0.4s; }
         .game-card:nth-child(9) { animation-delay: 0.45s; }
+
+        /* Most played right now: the four games with the most unique players,
+           first thing under the intro so a new visitor is one tap from playing. */
+        .hot-section { margin-bottom: 32px; }
+        .hot-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+        .hot-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); color: var(--text-bright); text-decoration: none; box-shadow: var(--shadow-card); transition: transform 0.2s, border-color 0.2s; }
+        .hot-card:hover { transform: translateY(-4px); border-color: var(--primary-light); }
+        .hot-card:focus-visible { outline: 3px solid var(--primary-light); outline-offset: 4px; }
+        .hot-thumb { aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-surface); }
+        .hot-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .hot-info { display: flex; flex: 1; flex-direction: column; align-items: stretch; padding: 12px 14px 14px; }
+        .hot-kind { color: var(--accent-blue); font-size: 0.8rem; font-weight: 700; margin-bottom: 2px; }
+        .hot-name { font-family: 'Fredoka', sans-serif; font-size: 1.25rem; line-height: 1.2; margin-bottom: 4px; }
+        .hot-description { color: var(--text-medium); font-size: 0.9rem; line-height: 1.4; margin-bottom: 12px; }
+        .hot-cta { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: auto; min-height: 44px; padding: 10px 16px; border-radius: var(--radius-md); background: var(--bg-gradient); color: #fff; font-family: 'Fredoka', sans-serif; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.02em; }
+        .hot-cta svg { width: 14px; height: 14px; fill: currentColor; }
+        .hot-card:hover .hot-cta { box-shadow: 0 4px 20px rgba(124, 92, 252, 0.4); }
+        @media (max-width: 900px) {
+            .hot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        }
+        @media (max-width: 700px) {
+            .hot-section .section-header { margin-bottom: 14px; }
+            .hot-section .section-title { font-size: 1.25rem; }
+            .hot-info { padding: 10px 10px 12px; }
+            .hot-kind { font-size: 0.75rem; }
+            .hot-name { font-size: 1.05rem; }
+            .hot-description { font-size: 0.8rem; margin-bottom: 10px; }
+            .hot-cta { font-size: 1rem; padding: 8px 12px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hot-card { transition: none; }
+        }
 
         /* Three distinct starting points, using the games' existing artwork. */
         .starter-picks {
@@ -2134,43 +2166,59 @@
             <div class="continue-grid" id="continueGrid" data-selection-source="continue_playing"></div>
         </div>
 
-        <section class="flagship-feature" data-selection-source="flagship" aria-labelledby="flagship-title">
-            <a class="flagship-link" href="/play/?game=slipstream-vector">
-                <img class="flagship-art" src="/assets/thumbnails/slipstream-vector-hero.png" alt="" width="1920" height="1080" fetchpriority="high">
-                <div class="flagship-copy">
-                    <span class="flagship-label">GameVolt flagship · Full game</span>
-                    <h2 id="flagship-title">Slipstream Vector</h2>
-                    <p class="flagship-tagline">No rubber-banding. Ever.</p>
-                    <p class="flagship-description">Race twelve anti-gravity circuits across four worlds. Master loops, corkscrews, weapons and a rival field that wins by driving better—not by cheating.</p>
-                    <span class="flagship-cta">Start racing <span aria-hidden="true">▶</span></span>
-                    <span class="flagship-detail">Gamepad or keyboard · 12 circuits · Free to play</span>
-                </div>
-            </a>
-        </section>
-
-        <section class="chrome-feature" data-selection-source="new_games" aria-labelledby="chrome-feature-title">
-            <a class="chrome-feature-link" href="/play/?game=mini-mayhem">
-                <img class="chrome-feature-art" src="/assets/thumbnails/mini-mayhem-hero.webp" alt="" width="1920" height="1080" fetchpriority="high">
-                <div class="chrome-feature-copy">
-                    <span class="chrome-feature-label">Just added · A GameVolt original</span>
-                    <h2 id="chrome-feature-title">Mini Mayhem</h2>
-                    <p class="chrome-feature-tagline">Haunted Harbour is open for Halloween.</p>
-                    <p class="chrome-feature-description">Toy-like 3D mini golf over 24 holes in four worlds, from brass clockwork towns to a carnival on the moon. Play solo or online with up to four friends.</p>
-                    <span class="chrome-feature-cta">Tee off <span aria-hidden="true">▶</span></span>
-                    <span class="chrome-feature-detail">Touch, mouse or keyboard · 24 holes · Free to play</span>
-                </div>
-            </a>
+        <section data-selection-source="most_played" class="hot-section" aria-labelledby="hot-title">
+            <div class="section-header">
+                <h2 class="section-title" id="hot-title">Most played right now</h2>
+                <a class="section-link" href="#games">All 30 games &rarr;</a>
+            </div>
+            <div class="hot-grid">
+                <a class="hot-card" href="/play/?game=type-or-die">
+                    <div class="hot-thumb"><img src="/assets/thumbnails/type-or-die.webp" alt="" width="640" height="360" fetchpriority="high"></div>
+                    <div class="hot-info">
+                        <span class="hot-kind">Typing · WPM test</span>
+                        <h3 class="hot-name">Type or Die</h3>
+                        <p class="hot-description">Type fast or the zombies get you.</p>
+                        <span class="hot-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>Play</span>
+                    </div>
+                </a>
+                <a class="hot-card" href="/play/?game=connect4">
+                    <div class="hot-thumb"><img src="/assets/thumbnails/connect4-thumbnail.webp" alt="" width="640" height="360" fetchpriority="high"></div>
+                    <div class="hot-info">
+                        <span class="hot-kind">2 players · Online</span>
+                        <h3 class="hot-name">Connect 4</h3>
+                        <p class="hot-description">Four in a row against a friend or the AI.</p>
+                        <span class="hot-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>Play</span>
+                    </div>
+                </a>
+                <a class="hot-card" href="/play/?game=snake">
+                    <div class="hot-thumb"><img src="/assets/thumbnails/snake.webp" alt="" width="640" height="360"></div>
+                    <div class="hot-info">
+                        <span class="hot-kind">Arcade classic</span>
+                        <h3 class="hot-name">Snake Neo</h3>
+                        <p class="hot-description">Nokia, neon and 16-bit Snake in one.</p>
+                        <span class="hot-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>Play</span>
+                    </div>
+                </a>
+                <a class="hot-card" href="/play/?game=mini-mayhem">
+                    <div class="hot-thumb"><img src="/assets/thumbnails/mini-mayhem.webp" alt="" width="640" height="360"></div>
+                    <div class="hot-info">
+                        <span class="hot-kind">3D mini golf · Up to 4</span>
+                        <h3 class="hot-name">Mini Mayhem</h3>
+                        <p class="hot-description">24 holes, solo or online with friends.</p>
+                        <span class="hot-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>Play</span>
+                    </div>
+                </a>
+            </div>
         </section>
 
         <section data-selection-source="martins_picks" class="starter-picks" aria-labelledby="picks-title">
             <div class="section-header">
                 <h2 class="section-title" id="picks-title">Martin's picks</h2>
-                <a class="section-link" href="#games">All 30 games &rarr;</a>
             </div>
             <div class="picks-grid">
                 <a class="pick-card" href="/play/?game=short-circuit">
                     <div class="pick-thumb">
-                        <img src="/assets/thumbnails/short-circuit.webp" alt="" width="640" height="360" fetchpriority="high">
+                        <img src="/assets/thumbnails/short-circuit.webp" alt="" width="640" height="360" loading="lazy">
                     </div>
                     <div class="pick-info">
                         <span class="pick-kind">Solve a puzzle</span>
@@ -2290,16 +2338,67 @@
         <p id="game-sort-note" class="sort-note" role="status" hidden></p>
 
         <div class="games-grid" data-selection-source="catalog">
-            <a href="/play/?game=slipstream-vector" class="game-card" data-category="action arcade">
+            <!-- Type or Die -->
+            <a href="/play/?game=type-or-die" class="game-card" data-category="word">
                 <div class="game-thumbnail">
-                    <img src="/assets/thumbnails/slipstream-vector.png" alt="Play Slipstream Vector online free" width="480" height="270" loading="lazy">
-                    <span class="game-badge new">FLAGSHIP</span>
+                    <img src="/assets/thumbnails/type-or-die.webp" alt="Play Type or Die online free" loading="lazy">
                     <span class="game-bolt">⚡</span>
                 </div>
                 <div class="game-info">
-                    <h3 class="game-title">Slipstream Vector</h3>
-                    <p class="game-description">Anti-gravity racing across four worlds and twelve circuits.</p>
-                    <div class="game-tags"><span class="tag">Racing</span><span class="tag">3D</span><span class="tag">Gamepad</span></div>
+                    <h3 class="game-title">Type or Die</h3>
+                    <p class="game-description">Type words to stop the zombies before they reach you.</p>
+                    <div class="game-tags">
+                        <span class="tag">Typing</span>
+                        <span class="tag">WPM</span>
+                        <span class="tag">Zombie</span>
+                    </div>
+                    <span class="play-btn">▶ Play Now</span>
+                </div>
+            </a>
+            <!-- Connect 4 -->
+            <a href="/play/?game=connect4" class="game-card" data-category="brain-challenge multiplayer">
+                <div class="game-thumbnail">
+                    <img src="/assets/thumbnails/connect4-thumbnail.webp" alt="Play Connect 4 online free" loading="lazy">
+                    <span class="game-bolt">⚡</span>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title">Connect 4</h3>
+                    <p class="game-description">Line up four discs against a friend or the computer.</p>
+                    <div class="game-tags">
+                        <span class="tag">Strategy</span>
+                        <span class="tag">2 Player</span>
+                        <span class="tag">Classic</span>
+                    </div>
+                    <span class="play-btn">▶ Play Now</span>
+                </div>
+            </a>
+            <!-- Snake -->
+            <a href="/play/?game=snake" class="game-card" data-category="coffee-break" data-preview="/snake/preview.mp4">
+                <div class="game-thumbnail">
+                    <img src="/assets/thumbnails/snake.webp" alt="Play Snake Neo online free" fetchpriority="high">
+                    <video class="preview-video" muted loop playsinline preload="none"></video>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title">Snake Neo</h3>
+                    <p class="game-description">Eat, grow and avoid your tail in three Snake modes.</p>
+                    <div class="game-tags">
+                        <span class="tag">Arcade</span>
+                        <span class="tag">Retro</span>
+                        <span class="tag">3 Modes</span>
+                    </div>
+                    <span class="play-btn">▶ Play Now</span>
+                </div>
+            </a>
+            <a href="/play/?game=mini-mayhem" class="game-card" data-category="coffee-break arcade multiplayer" data-preview="/mini-mayhem/preview.mp4">
+                <div class="game-thumbnail">
+                    <img src="/assets/thumbnails/mini-mayhem.webp" alt="A golf ball at the loop beside a giant tree on a floating island in Mini Mayhem's Cloud Forest, under a pink sky" width="480" height="270" loading="lazy">
+                    <video class="preview-video" muted loop playsinline preload="none"></video>
+                    <span class="game-bolt">⚡</span>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title">Mini Mayhem</h3>
+                    <p class="game-description">Toy-like 3D mini golf across four worlds — loops, cannons, a Ferris wheel and a ghost ship — solo or online with up to four friends.</p>
+                    <div class="game-tags"><span class="tag">Mini Golf</span><span class="tag">3D</span><span class="tag">Multiplayer</span></div>
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
@@ -2346,19 +2445,6 @@
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
-            <a href="/play/?game=mini-mayhem" class="game-card" data-category="coffee-break arcade multiplayer" data-preview="/mini-mayhem/preview.mp4">
-                <div class="game-thumbnail">
-                    <img src="/assets/thumbnails/mini-mayhem.webp" alt="A golf ball at the loop beside a giant tree on a floating island in Mini Mayhem's Cloud Forest, under a pink sky" width="480" height="270" loading="lazy">
-                    <video class="preview-video" muted loop playsinline preload="none"></video>
-                    <span class="game-bolt">⚡</span>
-                </div>
-                <div class="game-info">
-                    <h3 class="game-title">Mini Mayhem</h3>
-                    <p class="game-description">Toy-like 3D mini golf across four worlds — loops, cannons, a Ferris wheel and a ghost ship — solo or online with up to four friends.</p>
-                    <div class="game-tags"><span class="tag">Mini Golf</span><span class="tag">3D</span><span class="tag">Multiplayer</span></div>
-                    <span class="play-btn">▶ Play Now</span>
-                </div>
-            </a>
             <a href="/play/?game=chrome-circuit" class="game-card" data-category="action arcade">
                 <div class="game-thumbnail">
                     <img src="/assets/thumbnails/chrome-circuit.webp" alt="Play Chrome Circuit isometric racing online free" width="480" height="270" loading="lazy">
@@ -2370,7 +2456,6 @@
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
-
             <a href="/play/?game=ink" class="game-card" data-category="coffee-break arcade">
                 <div class="game-thumbnail">
                     <img src="/assets/thumbnails/ink.webp" alt="INK: a ball bouncing off a blue pen stroke on graph paper" width="480" height="270" loading="lazy">
@@ -2418,7 +2503,6 @@
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
-
             <!-- Vector Hexagon -->
             <!-- Spinburn -->
             <a href="/play/?game=spinburn" class="game-card" data-category="coffee-break arcade multiplayer" data-preview="/spinburn/preview.mp4">
@@ -2438,7 +2522,6 @@
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
-
             <!-- Gridburn -->
             <a href="/play/?game=gridburn" class="game-card" data-category="coffee-break arcade action multiplayer">
                 <div class="game-thumbnail">
@@ -2457,9 +2540,20 @@
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
-
+            <a href="/play/?game=slipstream-vector" class="game-card" data-category="action arcade">
+                <div class="game-thumbnail">
+                    <img src="/assets/thumbnails/slipstream-vector.png" alt="Play Slipstream Vector online free" width="480" height="270" loading="lazy">
+                    <span class="game-badge new">FLAGSHIP</span>
+                    <span class="game-bolt">⚡</span>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title">Slipstream Vector</h3>
+                    <p class="game-description">Anti-gravity racing across four worlds and twelve circuits.</p>
+                    <div class="game-tags"><span class="tag">Racing</span><span class="tag">3D</span><span class="tag">Gamepad</span></div>
+                    <span class="play-btn">▶ Play Now</span>
+                </div>
+            </a>
             <!-- Color Gate -->
-
             <a href="/play/?game=vector-hexagon" class="game-card" data-category="coffee-break arcade action" data-preview="/vector-hexagon/preview.mp4">
                 <div class="game-thumbnail">
                     <img src="/vector-hexagon/og-image.png" alt="Play Vector Hexagon online free" fetchpriority="high">
@@ -2477,7 +2571,6 @@
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
-
             <!-- HoverDash -->
             <a href="/play/?game=hoverdash" class="game-card" data-category="coffee-break action" data-preview="/hoverdash/preview.mp4">
                 <div class="game-thumbnail">
@@ -2496,25 +2589,6 @@
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
-
-            <!-- Snake -->
-            <a href="/play/?game=snake" class="game-card" data-category="coffee-break" data-preview="/snake/preview.mp4">
-                <div class="game-thumbnail">
-                    <img src="/assets/thumbnails/snake.webp" alt="Play Snake Neo online free" fetchpriority="high">
-                    <video class="preview-video" muted loop playsinline preload="none"></video>
-                </div>
-                <div class="game-info">
-                    <h3 class="game-title">Snake Neo</h3>
-                    <p class="game-description">Eat, grow and avoid your tail in three Snake modes.</p>
-                    <div class="game-tags">
-                        <span class="tag">Arcade</span>
-                        <span class="tag">Retro</span>
-                        <span class="tag">3 Modes</span>
-                    </div>
-                    <span class="play-btn">▶ Play Now</span>
-                </div>
-            </a>
-            
             <!-- Breakout -->
             <a href="/play/?game=breakout" class="game-card" data-category="coffee-break action" data-preview="/breakout/preview.mp4">
                 <div class="game-thumbnail">
@@ -2533,7 +2607,6 @@
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
-            
             <!-- Tap Rush -->
             <a href="/play/?game=taprush" class="game-card" data-category="coffee-break action">
                 <div class="game-thumbnail">
@@ -2550,7 +2623,6 @@
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
-            
             <!-- Solitaire Collection -->
             <a href="/play/?game=solitaire" class="game-card" data-category="brain-challenge coffee-break">
                 <div class="game-thumbnail">
@@ -2568,7 +2640,6 @@
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
-            
             <!-- BlockStorm -->
             <a href="/play/?game=blockstorm" class="game-card" data-category="brain-challenge" data-preview="/blockstorm/preview.mp4">
                 <div class="game-thumbnail">
@@ -2587,25 +2658,6 @@
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
-            
-            <!-- Connect 4 -->
-            <a href="/play/?game=connect4" class="game-card" data-category="brain-challenge multiplayer">
-                <div class="game-thumbnail">
-                    <img src="/assets/thumbnails/connect4-thumbnail.webp" alt="Play Connect 4 online free" loading="lazy">
-                    <span class="game-bolt">⚡</span>
-                </div>
-                <div class="game-info">
-                    <h3 class="game-title">Connect 4</h3>
-                    <p class="game-description">Line up four discs against a friend or the computer.</p>
-                    <div class="game-tags">
-                        <span class="tag">Strategy</span>
-                        <span class="tag">2 Player</span>
-                        <span class="tag">Classic</span>
-                    </div>
-                    <span class="play-btn">▶ Play Now</span>
-                </div>
-            </a>
-
             <!-- Axeluga -->
             <a href="/play/?game=axeluga" class="game-card" data-category="action" data-preview="/axeluga/preview.mp4">
                 <div class="game-thumbnail">
@@ -2623,7 +2675,6 @@
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
-
             <!-- Gravity Well -->
             <a href="/play/?game=gravitywell" class="game-card" data-category="coffee-break action" data-preview="/gravitywell/preview.mp4">
                 <div class="game-thumbnail">
@@ -2659,7 +2710,6 @@
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
-
             <!-- Manga Match -->
             <a href="/play/?game=manga-match3" class="game-card" data-category="brain-challenge coffee-break" data-preview="/manga-match3/preview.mp4">
                 <div class="game-thumbnail">
@@ -2678,7 +2728,6 @@
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
-
             <!-- Golden Glyphs -->
             <a href="/play/?game=golden-glyphs" class="game-card" data-category="brain-challenge" data-preview="/golden-glyphs/preview.mp4">
                 <div class="game-thumbnail">
@@ -2697,7 +2746,6 @@
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
-
             <!-- One Stroke -->
             <a href="/play/?game=one-stroke" class="game-card" data-category="brain-challenge" data-preview="/one-stroke/preview.mp4">
                 <div class="game-thumbnail">
@@ -2732,7 +2780,6 @@
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
-
             <!-- Minesweeper -->
             <a href="/play/?game=minesweeper" class="game-card" data-category="brain-challenge">
                 <div class="game-thumbnail">
@@ -2750,25 +2797,6 @@
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
-
-            <!-- Type or Die -->
-            <a href="/play/?game=type-or-die" class="game-card" data-category="word">
-                <div class="game-thumbnail">
-                    <img src="/assets/thumbnails/type-or-die.webp" alt="Play Type or Die online free" loading="lazy">
-                    <span class="game-bolt">⚡</span>
-                </div>
-                <div class="game-info">
-                    <h3 class="game-title">Type or Die</h3>
-                    <p class="game-description">Type words to stop the zombies before they reach you.</p>
-                    <div class="game-tags">
-                        <span class="tag">Typing</span>
-                        <span class="tag">WPM</span>
-                        <span class="tag">Zombie</span>
-                    </div>
-                    <span class="play-btn">▶ Play Now</span>
-                </div>
-            </a>
-
             <a href="/play/?game=chain-reaction" class="game-card" data-category="brain-challenge" data-preview="/chain-reaction/preview.mp4">
                 <div class="game-thumbnail">
                     <img src="/assets/thumbnails/chain-reaction.webp" alt="Play Chain Reaction online free" loading="lazy">
@@ -2786,7 +2814,6 @@
                     <span class="play-btn">▶ Play Now</span>
                 </div>
             </a>
-
             <a href="/play/?game=livewire" class="game-card" data-category="brain-challenge">
                 <div class="game-thumbnail">
                     <img src="/assets/thumbnails/livewire.webp" alt="Play Livewire online free" loading="lazy">
@@ -2804,6 +2831,34 @@
                 </div>
             </a>
         </div>
+
+        <section class="chrome-feature" data-selection-source="new_games" aria-labelledby="chrome-feature-title">
+            <a class="chrome-feature-link" href="/play/?game=mini-mayhem">
+                <img class="chrome-feature-art" src="/assets/thumbnails/mini-mayhem-hero.webp" alt="" width="1920" height="1080" loading="lazy">
+                <div class="chrome-feature-copy">
+                    <span class="chrome-feature-label">Just added · A GameVolt original</span>
+                    <h2 id="chrome-feature-title">Mini Mayhem</h2>
+                    <p class="chrome-feature-tagline">Mini golf with your friends, online.</p>
+                    <p class="chrome-feature-description">Toy-like 3D mini golf over 24 holes in four worlds, from brass clockwork towns to a carnival on the moon. Play solo or online with up to four friends.</p>
+                    <span class="chrome-feature-cta">Tee off <span aria-hidden="true">▶</span></span>
+                    <span class="chrome-feature-detail">Touch, mouse or keyboard · 24 holes · Free to play</span>
+                </div>
+            </a>
+        </section>
+
+        <section class="flagship-feature" data-selection-source="flagship" aria-labelledby="flagship-title">
+            <a class="flagship-link" href="/play/?game=slipstream-vector">
+                <img class="flagship-art" src="/assets/thumbnails/slipstream-vector-hero.png" alt="" width="1920" height="1080" loading="lazy">
+                <div class="flagship-copy">
+                    <span class="flagship-label">GameVolt flagship · Full game</span>
+                    <h2 id="flagship-title">Slipstream Vector</h2>
+                    <p class="flagship-tagline">No rubber-banding. Ever.</p>
+                    <p class="flagship-description">Race twelve anti-gravity circuits across four worlds. Master loops, corkscrews, weapons and a rival field that wins by driving better—not by cheating.</p>
+                    <span class="flagship-cta">Start racing <span aria-hidden="true">▶</span></span>
+                    <span class="flagship-detail">Gamepad or keyboard · 12 circuits · Free to play</span>
+                </div>
+            </a>
+        </section>
 
         <!-- Latest releases, newest first -->
         <div class="editors-choice">

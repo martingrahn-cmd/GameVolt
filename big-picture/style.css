@@ -129,7 +129,7 @@ body.controller-fullscreen .notice { position:fixed; right:28px; bottom:22px; z-
 .profile-state { min-height:260px; display:grid; place-items:center; color:var(--muted); }
 .profile-guest { min-height:430px; display:flex; align-items:center; gap:clamp(28px,5vw,72px); max-width:1000px; }
 .profile-guest-icon { display:grid; place-items:center; flex:0 0 auto; width:clamp(120px,17vw,220px); aspect-ratio:1; border:1px solid #65f8dc55; border-radius:50%; background:linear-gradient(135deg,#282244,#14182b); color:var(--cyan); font:600 clamp(60px,8vw,104px) 'Fredoka',sans-serif; box-shadow:0 0 60px #65f8dc12; }
-.profile-guest h1,.profile-identity h1 { font:600 clamp(38px,5vw,72px)/1.05 'Fredoka',sans-serif; letter-spacing:-2px; }
+.profile-guest h2,.profile-identity h2 { font:600 clamp(38px,5vw,72px)/1.05 'Fredoka',sans-serif; letter-spacing:-2px; }
 .profile-guest p { max-width:650px; margin:18px 0 28px; color:#cbd0e1; font-size:clamp(16px,1.6vw,21px); line-height:1.6; }
 .profile-action { display:inline-flex; align-items:center; padding:13px 18px; border:1px solid #65f8dc75; border-radius:9px; color:var(--cyan); background:#65f8dc0b; }
 .profile-action:hover { background:#65f8dc1a; }
@@ -139,7 +139,7 @@ body.controller-fullscreen .notice { position:fixed; right:28px; bottom:22px; z-
 .profile-identity { display:flex; align-items:center; gap:26px; padding-bottom:30px; border-bottom:1px solid #ffffff18; }
 .profile-avatar { width:104px; height:104px; display:grid; place-items:center; flex:0 0 auto; border-radius:50%; overflow:hidden; background:linear-gradient(135deg,#6d4dff,#f472b6); font:700 46px 'Fredoka',sans-serif; }
 .profile-avatar .gv-avatar,.profile-avatar svg { width:100% !important; height:100% !important; }
-.profile-identity h1 { margin:0; }
+.profile-identity h2 { margin:0; }
 .profile-identity>div:nth-child(2)>span { display:block; margin-top:7px; color:var(--muted); }
 .profile-full-link { margin-left:auto; }
 .profile-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin:28px 0; }
