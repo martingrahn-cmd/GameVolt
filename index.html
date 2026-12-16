@@ -1160,7 +1160,7 @@
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
             gap: 32px;
             margin-top: 32px;
         }
@@ -1200,6 +1200,12 @@
         .feature-text {
             color: var(--text-medium);
             font-size: 0.9rem;
+        }
+
+        .feature-text a {
+            color: var(--primary-light);
+            text-decoration: underline;
+            text-underline-offset: 2px;
         }
 
         /* Footer */
@@ -2991,6 +2997,11 @@
                     <div class="feature-icon">🏆</div>
                     <h3 class="feature-title">Leaderboards</h3>
                     <p class="feature-text">Compete globally and climb the rankings.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🌐</div>
+                    <h3 class="feature-title">Play With Friends</h3>
+                    <p class="feature-text">Send a link and play <a href="/connect4/">Connect 4 online</a> or other <a href="/multiplayer-games/">free multiplayer games</a> live.</p>
                 </div>
             </div>
         </section>
