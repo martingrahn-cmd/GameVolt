@@ -148,6 +148,24 @@ After 410s are confirmed:
 
 ---
 
+## Crawler Hints — keep it **off**
+
+IndexNow is sent by `.github/workflows/indexnow.yml`, which submits only the public
+HTML pages that changed in a push to `main`. Cloudflare's **Crawler Hints** (Caching →
+Configuration) is a second IndexNow sender: it reports every URL that gets a cache
+`MISS`, whatever its type. With GitHub Pages' short cache lifetimes that means a steady
+stream of thumbnails, fonts, sounds and scripts — Bing Webmaster Tools showed about
+200 submitted URLs a day in 2026-12, almost none of them pages. That spends Bing's crawl
+on files that will never rank, and it drowns out the pages we actually changed.
+
+Turn it off: Cloudflare → `gamevolt.io` → **Caching** → **Configuration** →
+**Crawler Hints** → Off. The workflow covers everything that should be submitted.
+
+Verify a day later in Bing Webmaster Tools → **IndexNow**: the submitted URLs should be
+only page URLs (ending in `/` or `.html`), and only on days with a deploy.
+
+---
+
 ## Order of operations (recommended)
 
 1. **Now:** deploy Worker, verify 410 + www-redirect with curl. *robots.txt still has the Disallow lines — that's fine for one or two days.*

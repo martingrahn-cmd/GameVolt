@@ -4,6 +4,10 @@ name: IndexNow
 # which pages changed, right after a deploy to main. Google ignores IndexNow;
 # it still gets sitemap.xml the usual way.
 #
+# This should be the only IndexNow sender. Cloudflare's Crawler Hints also speaks
+# IndexNow and submits every cache MISS, assets included; keep it off
+# (see cloudflare/SETUP.md).
+#
 # The key is public by design — the protocol verifies ownership by fetching
 # https://gamevolt.io/<key>.txt, which must contain the key.
 
