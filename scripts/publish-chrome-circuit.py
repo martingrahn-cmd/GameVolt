@@ -6,6 +6,8 @@ repository (martingrahn-cmd/chrome-circuit), the way GameVolt serves it:
   - GameVolt's head (analytics, title, canonical, Open Graph, JSON-LD, the SDK)
     in place of the game's own, from scripts/chrome-circuit/head.html;
   - the #seo-content block before </body>, from scripts/chrome-circuit/;
+  - the game's own H1 wordmarks demoted to H2, so the page H1 in that block
+    is the only one;
   - the build stamped into sw.js and version.json, as the game's own Pages
     deploy does, so its update chip and offline cache work here too.
 
@@ -56,10 +58,23 @@ def patch_page(html):
     if html.count('<meta charset="utf-8">') != 1:
         fail('the game page has no single <meta charset="utf-8"> to put the head after')
     html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + head, 1)
+    html = demote_h1(html)
     seo = (TEMPLATES / 'seo-content.html').read_text()
     if html.count('</body>') != 1:
         fail('the game page has no single </body>')
-    return html.replace('</body>', seo + '</body>', 1)
+    html = html.replace('</body>', seo + '</body>', 1)
+    if len(re.findall(r'<h1[\s>]', html)) != 1:
+        fail('the published page must have exactly one <h1>, the one in seo-content.html')
+    return html
+
+
+def demote_h1(text):
+    """The game's own wordmarks (loading screen, menu, intro, credits) are H1s
+    in its repository, where it is the whole page. Here the page's H1 is the
+    one in seo-content.html, so the game's become H2s; Bing flags a page with
+    more than one. Their CSS targets classes, never the h1 element, so they
+    look the same."""
+    return re.sub(r'<(/?)h1([\s>])', r'<\1h2\2', text)
 
 
 def main(source, commit=None):
@@ -88,6 +103,9 @@ def main(source, commit=None):
 
     page = DEST / 'index.html'
     page.write_text(patch_page(page.read_text()))
+    # The credits roll writes its wordmark at runtime.
+    main_js = DEST / 'src' / 'main.js'
+    main_js.write_text(demote_h1(main_js.read_text()))
 
     sw = DEST / 'sw.js'
     text = sw.read_text()
