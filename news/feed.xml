@@ -5,8 +5,16 @@
     <link>https://gamevolt.io/news/</link>
     <description>New game launches, major updates and features from GameVolt — free original browser games.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://gamevolt.io/news/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>New game: Växelkung — become the shift king</title>
+      <link>https://gamevolt.io/news/vaxelkung-launch/</link>
+      <guid isPermaLink="true">https://gamevolt.io/news/vaxelkung-launch/</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Växelkung is live: a drag racing game drawn like a comic book. Launch on the green, shift as late as you dare and save your nitro for the boss. 74 races across ten worlds, 18 cars and 31 trophies, in English or Swedish. Free in your browser.</description>
+    </item>
 
     <item>
       <title>New game: Cube Snake — crawl, wrap, turn the world</title>
