@@ -83,6 +83,12 @@
             desktop: 'A / D or Left / Right steer. W / Up / Space jumps; hold to float. S / Down ducks or dives. P / Esc pauses.',
             tip: 'The game’s Guide tab explains obstacles, boosts and scoring.'
         },
+        vaxelkung: {
+            goal: 'Win drag races by launching well and shifting at the right moment. Spend the money on upgrades and faster cars, and beat the boss to open the next world.',
+            touch: 'Hold the yellow button to rev before the start, then tap it to shift when the needle is in the green. The blue button fires the nitro once per race.',
+            desktop: 'Hold Space to rev, press Space to shift, N or Right for nitro, Esc to quit the race.',
+            tip: 'The white part of the green zone pays the most. The starter car cannot race bosses, so save up for a second one.'
+        },
         'cube-snake': {
             goal: 'Steer a snake across the six faces of a cube, eat what each level asks for, and never run into your own tail.',
             touch: 'Swipe up, down, left or right to turn. The directions follow the screen, even when the cube turns.',

@@ -1051,6 +1051,7 @@
                         <a href="/chrome-circuit/">Chrome Circuit</a>
                         <a href="/slipstream-vector/">Slipstream Vector</a>
                         <a href="/short-circuit/">Short Circuit</a>
+                        <a href="/vaxelkung/">Växelkung</a>
                         <a href="/cube-snake/">Cube Snake</a>
                         <a href="/manny-the-mole/">Manny the Mole</a>
                         <a href="/hoverdash/">HoverDash</a>
@@ -1102,7 +1103,7 @@
     <script src="/js/gv-tracker.js"></script>
     <script src="/js/gv-theme.js" defer></script>
     <script src="/js/gv-install.js" defer></script>
-    <script src="/js/gv-search.js?v=5"></script>
+    <script src="/js/gv-search.js?v=6"></script>
     <script src="/sdk/gamevolt.js?v=2026.09.08-1"></script>
     <script>
     (function() {
@@ -1118,6 +1119,7 @@
             'manny-the-mole': 'Manny the Mole',
             'vector-hexagon': 'Vector Hexagon',
             'color-gate': 'Color Gate',
+            'vaxelkung': 'Växelkung',
             'cube-snake': 'Cube Snake',
             breakout: 'Breakout',
             hoverdash: 'HoverDash',
@@ -1149,6 +1151,7 @@
             'manny-the-mole': '/manny-the-mole/og-image.png',
             'vector-hexagon': '/vector-hexagon/og-image.png',
             'color-gate': '/assets/thumbnails/color-gate.webp',
+            'vaxelkung': '/assets/thumbnails/vaxelkung.webp',
             'cube-snake': '/assets/thumbnails/cube-snake.webp',
             breakout: '/assets/thumbnails/breakout.webp',
             hoverdash: '/assets/thumbnails/hoverdash.webp',
@@ -1172,6 +1175,39 @@
 
         // Full trophy catalog — all definitions from all games
         var TROPHY_CATALOG = {
+            'vaxelkung': [
+                { id:'vaxelkung-first-race', icon:'🚦', name:'On the Line', desc:'Finish your first race', tier:'bronze' },
+                { id:'vaxelkung-first-win', icon:'🏁', name:'First Win', desc:'Win a race', tier:'bronze' },
+                { id:'vaxelkung-rocket-start', icon:'🚀', name:'Rocket Start', desc:'Make a perfect launch', tier:'bronze' },
+                { id:'vaxelkung-sweet-spot', icon:'🎯', name:'Sweet Spot', desc:'Hit a super perfect shift', tier:'bronze' },
+                { id:'vaxelkung-full-send', icon:'💨', name:'Full Send', desc:'Use nitro in a race', tier:'bronze' },
+                { id:'vaxelkung-against-the-clock', icon:'⏱️', name:'Against the Clock', desc:'Finish a time trial', tier:'bronze' },
+                { id:'vaxelkung-test-driver', icon:'🧪', name:'Test Driver', desc:'Take a car for a test drive', tier:'bronze' },
+                { id:'vaxelkung-mechanic', icon:'🔧', name:'Mechanic', desc:'Buy your first upgrade', tier:'bronze' },
+                { id:'vaxelkung-two-car-family', icon:'🚗', name:'Two-Car Family', desc:'Own two cars', tier:'bronze' },
+                { id:'vaxelkung-fresh-paint', icon:'🎨', name:'Fresh Paint', desc:'Change the paint or stripe on a car', tier:'bronze' },
+                { id:'vaxelkung-job-done', icon:'📋', name:'Job Done', desc:'Collect the reward for a mission', tier:'bronze' },
+                { id:'vaxelkung-first-boss', icon:'😎', name:'Boss Beaten', desc:'Beat the Diesel King in Harbour City', tier:'bronze' },
+                { id:'vaxelkung-double-ton', icon:'⚡', name:'Double Ton', desc:'Reach 200 km/h in a race', tier:'bronze' },
+                { id:'vaxelkung-ten-wins', icon:'🔟', name:'Ten Down', desc:'Win 10 different races', tier:'bronze' },
+                { id:'vaxelkung-piggy-bank', icon:'💰', name:'Piggy Bank', desc:'Have $10,000 at once', tier:'bronze' },
+                { id:'vaxelkung-full-garage', icon:'🏠', name:'Full Garage', desc:'Own 8 cars', tier:'silver' },
+                { id:'vaxelkung-maxed-out', icon:'⚙️', name:'Maxed Out', desc:'Fully upgrade a car', tier:'silver' },
+                { id:'vaxelkung-in-the-groove', icon:'🥁', name:'In the Groove', desc:'Hit 5 perfects in one race', tier:'silver' },
+                { id:'vaxelkung-unstoppable', icon:'🔥', name:'Unstoppable', desc:'Win 10 races in a row', tier:'silver' },
+                { id:'vaxelkung-all-motor', icon:'🫁', name:'All Motor', desc:'Win 12 races without nitro', tier:'silver' },
+                { id:'vaxelkung-boss-hunter', icon:'🥊', name:'Boss Hunter', desc:'Beat 5 different bosses', tier:'silver' },
+                { id:'vaxelkung-triple-ton', icon:'🌪️', name:'Triple Ton', desc:'Reach 300 km/h in a race', tier:'silver' },
+                { id:'vaxelkung-long-hauler', icon:'🛣️', name:'Long Hauler', desc:'Drive 40 km in races', tier:'silver' },
+                { id:'vaxelkung-landslide', icon:'🌋', name:'Landslide', desc:'Win 5 races by more than a second', tier:'silver' },
+                { id:'vaxelkung-seasoned', icon:'🎖️', name:'Seasoned', desc:'Reach level 10', tier:'silver' },
+                { id:'vaxelkung-snails-revenge', icon:'🐌', name:'Snail’s Revenge', desc:'Win 15 races with the Snail 1.2', tier:'gold' },
+                { id:'vaxelkung-the-collector', icon:'🗝️', name:'The Collector', desc:'Own all 18 cars', tier:'gold' },
+                { id:'vaxelkung-shift-master', icon:'🕹️', name:'Shift Master', desc:'Hit 400 perfect shifts', tier:'gold' },
+                { id:'vaxelkung-under-seven', icon:'⏰', name:'Under Seven', desc:'Finish a 400 m time trial in under 7 seconds', tier:'gold' },
+                { id:'vaxelkung-crowned', icon:'👑', name:'Crowned', desc:'Beat the Shift King in the final race', tier:'gold' },
+                { id:'vaxelkung-platinum', icon:'🏆', name:'Växelkung Master', desc:'Unlock every other trophy', tier:'platinum' }
+            ],
             'cube-snake': [
                 { id:'cube-snake-first_bite', icon:'🍎', name:'First Bite', desc:'Eat your first snack', tier:'bronze' },
                 { id:'cube-snake-first_win', icon:'🏁', name:'Off You Go', desc:'Complete a level', tier:'bronze' },
